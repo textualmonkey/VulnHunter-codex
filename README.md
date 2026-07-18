@@ -28,6 +28,30 @@ Start a new Codex task after installing or updating the plugin, then invoke:
 Use $vulnhunter-codex:security-scan to scan this authorized repository.
 ```
 
+### Optional Codex Security companion
+
+For independent cross-scanner reconciliation, install OpenAI's native Codex
+Security plugin separately:
+
+```powershell
+codex plugin add codex-security@openai-curated
+```
+
+The companion is proprietary and is not copied or redistributed by this
+Apache-licensed project. Run the native and VulnHunter scans independently on
+the same revision, then start a fresh task with both completed scan directories:
+
+```text
+Use $vulnhunter-codex:hybrid-security-scan to reconcile these completed scans:
+native=<codex-security-scan-directory>
+vulnhunter=<vulnhunter-scan-directory>
+```
+
+The bridge verifies native seal hashes and target alignment, preserves both
+source bundles, and routes one-sided or ambiguous findings to independent
+adjudication rather than silently merging them. Final consensus also requires
+proven independent discovery provenance.
+
 VulnHunter is an open-source, **agentic AI security tool** that applies proactive, attacker-first analysis directly to source code. 
 
 Unlike traditional, passive SAST scanners that flag suspicious patterns and often cause false positives, VulnHunter reasons like an adversary. It **identifies** which defects are actually exploitable, maps prospective attack paths, and proposes targeted, evidence-backed fixes.

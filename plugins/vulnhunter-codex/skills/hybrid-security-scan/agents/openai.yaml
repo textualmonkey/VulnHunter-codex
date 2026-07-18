@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hybrid Security Scan"
+  short_description: "Reconcile native and attacker-first scans"
+  default_prompt: "Use $hybrid-security-scan to reconcile completed Codex Security and VulnHunter scans of the same authorized revision."

@@ -1,7 +1,7 @@
 {
   "name": "vulnhunter-codex",
-  "version": "0.1.0+codex.20260718093121",
-  "description": "Codex-native attacker-first vulnerability discovery, remediation, and independent verification.",
+  "version": "0.1.0+codex.20260718101923",
+  "description": "Codex-native attacker-first vulnerability discovery, native scan reconciliation, remediation, and independent verification.",
   "author": {
     "name": "Codex"
   },
@@ -17,8 +17,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "VulnHunter Codex",
-    "shortDescription": "Find, fix, and independently verify vulnerabilities.",
-    "longDescription": "Applies attacker-first forward analysis, adversarial falsification, test-driven remediation, and independent verification to authorized source repositories in Codex.",
+    "shortDescription": "Find, reconcile, fix, and verify vulnerabilities.",
+    "longDescription": "Applies attacker-first forward analysis, optional Codex Security reconciliation, adversarial falsification, test-driven remediation, and independent verification to authorized source repositories in Codex.",
     "developerName": "Codex",
     "category": "Developer Tools",
     "capabilities": [
@@ -28,6 +28,7 @@
     ],
     "defaultPrompt": [
       "Scan this repository for exploitable vulnerabilities.",
+      "Reconcile completed Codex Security and VulnHunter scans.",
       "Fix one accepted VulnHunter finding with tests.",
       "Independently verify a vulnerability fix."
     ]
