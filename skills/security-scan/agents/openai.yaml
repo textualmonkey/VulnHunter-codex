@@ -1,0 +1,4 @@
+interface:
+  display_name: "VulnHunter Security Scan"
+  short_description: "Find and validate exploitable code vulnerabilities"
+  default_prompt: "Use $security-scan to audit this authorized repository for exploitable vulnerabilities."

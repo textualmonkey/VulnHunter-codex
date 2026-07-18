@@ -2,6 +2,14 @@
 
 > **From pattern-matching to provability.**
 
+> [!NOTE]
+> **Codex port in progress:** This fork now contains an initial Codex-native
+> plugin under `.codex-plugin/` with `$vulnhunter-codex:security-scan`,
+> `$vulnhunter-codex:fix-finding`, and `$vulnhunter-codex:verify-fix` skills.
+> The first milestone targets static scans in the Codex
+> desktop app with `gpt-5.6-sol` at high or xhigh reasoning. The original Claude
+> implementation remains available while parity is measured by the harness.
+
 VulnHunter is an open-source, **agentic AI security tool** that applies proactive, attacker-first analysis directly to source code. 
 
 Unlike traditional, passive SAST scanners that flag suspicious patterns and often cause false positives, VulnHunter reasons like an adversary. It **identifies** which defects are actually exploitable, maps prospective attack paths, and proposes targeted, evidence-backed fixes.

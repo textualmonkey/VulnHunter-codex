@@ -1,0 +1,4 @@
+interface:
+  display_name: "VulnHunter Verify Fix"
+  short_description: "Independently verify a vulnerability remediation"
+  default_prompt: "Use $verify-fix to independently verify that a VulnHunter finding was fixed."

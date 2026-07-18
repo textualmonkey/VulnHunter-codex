@@ -1,0 +1,4 @@
+interface:
+  display_name: "VulnHunter Fix Finding"
+  short_description: "Fix one accepted vulnerability with tests"
+  default_prompt: "Use $fix-finding to remediate one accepted VulnHunter finding with tests."
