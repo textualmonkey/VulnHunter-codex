@@ -1,6 +1,6 @@
 {
   "name": "vulnhunter-codex",
-  "version": "0.1.0",
+  "version": "0.1.0+codex.20260718093121",
   "description": "Codex-native attacker-first vulnerability discovery, remediation, and independent verification.",
   "author": {
     "name": "Codex"
@@ -8,7 +8,12 @@
   "homepage": "https://github.com/textualmonkey/VulnHunter-codex",
   "repository": "https://github.com/textualmonkey/VulnHunter-codex",
   "license": "Apache-2.0",
-  "keywords": ["security", "sast", "vulnerability", "codex"],
+  "keywords": [
+    "security",
+    "sast",
+    "vulnerability",
+    "codex"
+  ],
   "skills": "./skills/",
   "interface": {
     "displayName": "VulnHunter Codex",
@@ -16,7 +21,11 @@
     "longDescription": "Applies attacker-first forward analysis, adversarial falsification, test-driven remediation, and independent verification to authorized source repositories in Codex.",
     "developerName": "Codex",
     "category": "Developer Tools",
-    "capabilities": ["Read", "Write", "Subagents"],
+    "capabilities": [
+      "Read",
+      "Write",
+      "Subagents"
+    ],
     "defaultPrompt": [
       "Scan this repository for exploitable vulnerabilities.",
       "Fix one accepted VulnHunter finding with tests.",

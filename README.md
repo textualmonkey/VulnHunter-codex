@@ -4,11 +4,29 @@
 
 > [!NOTE]
 > **Codex port in progress:** This fork now contains an initial Codex-native
-> plugin under `.codex-plugin/` with `$vulnhunter-codex:security-scan`,
+> plugin under `plugins/vulnhunter-codex/` with `$vulnhunter-codex:security-scan`,
 > `$vulnhunter-codex:fix-finding`, and `$vulnhunter-codex:verify-fix` skills.
 > The first milestone targets static scans in the Codex
 > desktop app with `gpt-5.6-sol` at high or xhigh reasoning. The original Claude
 > implementation remains available while parity is measured by the harness.
+
+### Codex development install
+
+From this repository, register its local marketplace and install the plugin:
+
+```powershell
+codex plugin marketplace add .
+codex plugin add vulnhunter-codex@personal
+```
+
+Use Codex CLI `0.144.5` or newer for `gpt-5.6-sol`. If the CLI reports that the
+model requires a newer version, run `codex update` and restart Codex.
+
+Start a new Codex task after installing or updating the plugin, then invoke:
+
+```text
+Use $vulnhunter-codex:security-scan to scan this authorized repository.
+```
 
 VulnHunter is an open-source, **agentic AI security tool** that applies proactive, attacker-first analysis directly to source code. 
 

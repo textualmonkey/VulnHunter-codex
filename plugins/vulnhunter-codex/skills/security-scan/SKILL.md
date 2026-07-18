@@ -25,8 +25,9 @@ Never modify production source during a scan.
 
 Resolve a working Python 3.12-or-newer executable before running
 `scripts/prepare_scan.py <target>`. In Codex desktop on Windows, use the
-workspace-dependency loader and its bundled Python path; do not invoke the
-Windows Store `python` app alias without first verifying it returns promptly.
+workspace-dependency loader and its bundled Python path. When the loader is not
+available, run `scripts/resolve_python.ps1` and use the single path it returns;
+do not recursively search the user profile or invoke an unverified app alias.
 On other platforms prefer `python3`, then a verified `python` executable. Use
 the JSON printed by the script as the authoritative target, revision, and
 results-directory metadata. If preparation fails, report the exact error and
@@ -101,6 +102,11 @@ reproduction guidance.
 Reconcile inventory counts before finalizing: every numbered input must have a
 resolved, candidate, or explicitly deferred disposition. Zero findings is a
 valid result. Never weaken evidence gates to produce output.
+
+Run `scripts/validate_scan.py <results_dir> --target <target>` with the same
+verified Python executable used for preparation. Do not claim scan completion
+unless it exits successfully. If validation fails, repair artifact consistency
+without editing production source, then run it once more.
 
 End by linking `report.md`, summarizing coverage and proof gaps, and recommending
 that the user accept one finding before invoking

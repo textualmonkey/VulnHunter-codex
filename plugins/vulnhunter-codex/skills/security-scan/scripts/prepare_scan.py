@@ -31,6 +31,20 @@ def _git(target: Path, args: Sequence[str]) -> str:
     return result.stdout.strip() if result.returncode == 0 else ""
 
 
+def _working_tree_status(target: Path) -> list[str] | None:
+    if not _git(target, ["rev-parse", "--is-inside-work-tree"]):
+        return None
+    status = _git(
+        target,
+        ["status", "--porcelain=v1", "--untracked-files=all"],
+    )
+    return [
+        line
+        for line in status.splitlines()
+        if line and not line[3:].replace("\\", "/").startswith(".vulnhunter/")
+    ]
+
+
 def _slug(value: str) -> str:
     normalized = re.sub(r"[^a-zA-Z0-9._-]+", "-", value).strip("-.")
     return normalized or "repository"
@@ -81,6 +95,7 @@ def prepare_scan(
             "repository_url": repository_url,
             "branch": branch,
             "commit": commit,
+            "working_tree_status": _working_tree_status(target),
         },
         "scan": {
             "id": results_dir.name,
